@@ -1,0 +1,9 @@
+// 小程序端的分享按钮（m-share 里 #ifdef MP-WEIXIN 的那一个）。和 H5 的分享入口同一个细线图标、同一组颜色
+.share-btn {
+    background: none;
+    font-size: 24rpx;
+    color: #76808f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -1,0 +1,48 @@
+// 弹层里的标题与按钮（规格/加购、地址选择共用）。细线风格：默认描边，加 solid 为墨色实心。
+@import "@/pages/product/product/theme.scss";
+.view-class-title {
+    font-size: 24rpx;
+    color: $ln-mute;
+
+    height: 64rpx;
+    line-height: 64rpx;
+}
+.confirmBtn {
+    width: 90%;
+}
+.confirmBtn,
+.box-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80rpx;
+    line-height: 1;
+
+    background: #fff;
+    border: 2rpx solid $ln-ink;
+    border-radius: $ln-radius;
+    color: $ln-ink;
+    text-align: center;
+    margin: 5rpx auto;
+}
+.box-btn.solid {
+    background: $ln-ink;
+    color: #fff;
+}
+
+.btns {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16rpx 24rpx 24rpx; // 按钮不贴弹层边框
+
+    margin: 0 auto;
+}
+.goods-price-bigshow {
+    font-size: 48rpx;
+    font-weight: 600;
+}
+.box-btn {
+    flex: 1;
+    margin: 0 10rpx;
+}

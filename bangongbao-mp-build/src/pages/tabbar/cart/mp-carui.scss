@@ -1,0 +1,5 @@
+// 只在小程序端生效的购物车样式（cartList.vue 里按平台引入）。
+// 卡片的间距、内边距以 cartList.vue 里的主题样式为准，这里只放小程序才需要的修正。
+.uNumber {
+  display: flex;
+}

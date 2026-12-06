@@ -1,0 +1,271 @@
+// Chrome of the goods detail page, line-minimal: navigation, bottom bar, popups.
+// Imported with scoped styles by goods.vue.
+@import "./product/theme.scss";
+
+page {
+  background: #fff;
+}
+
+/* ---------- 顶部导航：未滚动时只有返回胶囊，滚动后变成带页签的白条 ---------- */
+.headerRow {
+  height: 44px; //默认uni navbar就是44px
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+
+  > .headerList {
+    flex: 8;
+  }
+}
+.scroll-hide {
+  opacity: 0;
+  transition: all 0.5s;
+}
+.cur {
+  color: $ln-ink;
+  font-weight: 600;
+}
+.cur::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 32rpx;
+  height: 4rpx;
+  margin-left: -16rpx;
+  background: $ln-ink;
+}
+.header-only-back {
+  background: transparent;
+}
+.header,
+.header-only-back {
+  padding-left: 10rpx;
+  position: fixed;
+  top: var(--status-bar-height);
+  width: 100%;
+  z-index: 8;
+  height: 90rpx;
+  font-size: 30rpx;
+  transition: all 0.5s;
+}
+::v-deep .u-navbar {
+  padding-left: 10rpx;
+}
+.nav-item {
+  flex: 2;
+  position: relative;
+  justify-content: center;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.header {
+  color: $ln-mute;
+  background-color: #fff;
+  border-bottom: 2rpx solid $ln-line;
+
+  .tab-bar {
+    width: 100%;
+    color: $ln-mute;
+    font-weight: 400;
+    view {
+      padding: 0 3px;
+    }
+  }
+  &.bg-none {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+}
+// #ifdef MP-WEIXIN
+// 小程序里组件标签（.header）里面还包着组件自己的根节点，固定在顶部、带状态栏留白的是里头那个，
+// 底边线画在它上面才和导航栏的底边对齐
+.header ::v-deep .u-navbar {
+  border-bottom: 2rpx solid $ln-line;
+}
+// #endif
+.main-page {
+  height: calc(100% - var(--status-bar-height));
+  overflow: hidden;
+}
+.product-container {
+  .scroll-page {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// 返回 / 菜单胶囊：白底细线，图标用墨色
+.icon-back {
+  padding-right: 10rpx;
+}
+.icon-list {
+  padding-left: 10rpx;
+  border-left: 2rpx solid $ln-line;
+}
+.backs,
+.bg-back {
+  width: 150rpx;
+  padding: 8rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2rpx solid $ln-line;
+  border-radius: 100px;
+  color: $ln-ink;
+}
+.backs {
+  font-size: 42rpx;
+}
+.bg-back {
+  background: rgba($color: #fff, $alpha: 0.92);
+}
+
+/* ---------- 底部操作栏 ---------- */
+.page-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100rpx;
+  box-sizing: border-box;
+  background: #fff;
+  border-top: 2rpx solid $ln-line;
+}
+// #ifdef MP-WEIXIN
+// 小程序里这一栏带 .mp-iphonex-bottom（见 App.vue）：高度改为自动、另加上内边距和底部安全区。
+// 栏高改由里面的 .ln-bar 撑出，上内边距去掉，和 H5 一样是 100rpx
+.page-bottom {
+  padding-top: 0;
+}
+// #endif
+.ln-bar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  // #ifdef MP-WEIXIN
+  height: 98rpx; // 100rpx 减去顶边线
+  // #endif
+  padding: 0 20rpx 0 8rpx;
+}
+.ln-links {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  height: 100%;
+}
+.ln-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 84rpx;
+  font-size: 20rpx;
+  color: $ln-mute;
+}
+.ln-link text {
+  margin-top: 4rpx;
+  line-height: 1;
+}
+.ln-badge {
+  position: absolute;
+  top: 10rpx;
+  left: 50%;
+  min-width: 28rpx;
+  height: 28rpx;
+  margin-left: 6rpx;
+  padding: 0 6rpx;
+  border-radius: 14rpx;
+  background: $ln-ink;
+  color: #fff;
+  font-size: 18rpx;
+  line-height: 28rpx;
+  text-align: center;
+}
+.ln-btns {
+  flex: none;
+  display: flex;
+  width: 340rpx;
+}
+.ln-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  margin-left: 16rpx;
+  background: #fff;
+  border: 2rpx solid $ln-ink;
+  border-radius: $ln-radius;
+  color: $ln-ink;
+  font-size: 26rpx;
+  line-height: 1;
+  text-align: center;
+}
+.ln-btn.is-solid {
+  background: $ln-ink;
+  color: #fff;
+}
+.ln-btn-main {
+  line-height: 36rpx;
+}
+.ln-btn-sub {
+  font-size: 20rpx;
+  line-height: 24rpx;
+  opacity: 0.7;
+}
+
+/* ---------- 弹层：优惠 ---------- */
+.header-title {
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $ln-ink;
+}
+.cuxiao {
+  padding: 0 $ln-pad;
+}
+.cuxiao-title {
+  margin: 12rpx 0;
+  font-size: 24rpx;
+  color: $ln-faint;
+}
+.scroll_mask {
+  height: 868rpx;
+  overflow-y: auto;
+}
+
+// 秒杀 / 拼团活动条
+.showBox {
+  width: 100%;
+  min-height: 90rpx;
+  padding: 0 $ln-pad;
+  box-sizing: border-box;
+  background: $ln-ink;
+  color: #fff;
+
+  ::v-deep .price {
+    font-size: 36rpx;
+    font-weight: 400;
+    text-align: left;
+    letter-spacing: 1px;
+    color: #fff;
+    line-height: 90rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.status_bar {
+  background: #fff;
+  height: var(--status-bar-height);
+}

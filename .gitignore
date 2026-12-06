@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+unpackage/
+__pycache__/
+*.pyc
+
+# 运行时产物、日志与本地数据备份
+logs/
+backups/
+*.log
+
+# 本地工具缓存与旧配置
+.mimosa/
+.v2c/
+.config-backup/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地环境变量
+.env
+.env.*
+!.env.example

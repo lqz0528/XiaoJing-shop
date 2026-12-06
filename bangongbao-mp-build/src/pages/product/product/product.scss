@@ -1,0 +1,148 @@
+// Content of the goods detail page, line-minimal: price tag, info rows, end mark.
+// Imported with scoped styles by goods.vue.
+@import "./theme.scss";
+
+.ln-page {
+  background: #fff;
+}
+
+/* ---------- 价签 ---------- */
+.ln-head {
+  padding: 16rpx $ln-pad 0;
+}
+.ln-head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 104rpx;
+}
+.ln-price {
+  display: flex;
+  align-items: baseline;
+  color: $ln-ink;
+  line-height: 1;
+  padding-top: 14rpx;
+}
+.ln-price-part {
+  display: flex;
+  align-items: baseline;
+}
+.ln-price-sign {
+  margin-right: 4rpx;
+  font-size: 28rpx;
+}
+.ln-price-int {
+  font-size: 56rpx;
+  font-weight: 600;
+}
+.ln-price-dec {
+  font-size: 28rpx;
+}
+.ln-price-gap {
+  margin: 0 14rpx;
+  font-size: 22rpx;
+  color: $ln-mute;
+}
+.ln-price-none {
+  padding-top: 24rpx;
+  font-size: 30rpx;
+  color: $ln-mute;
+}
+
+// 分享 / 收藏：细线圆环，收藏后圆环填实
+.ln-acts {
+  display: flex;
+}
+.ln-act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 28rpx;
+  font-size: 20rpx;
+  color: $ln-mute;
+}
+.ln-act-ring {
+  width: 68rpx;
+  height: 68rpx;
+  border: 2rpx solid $ln-line;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.ln-act text {
+  margin-top: 8rpx;
+  line-height: 1;
+}
+.ln-act.is-on {
+  color: $ln-ink;
+  .ln-act-ring {
+    background: $ln-ink;
+    border-color: $ln-ink;
+  }
+}
+
+.ln-name {
+  margin-top: 4rpx;
+  font-size: 34rpx;
+  line-height: 50rpx;
+  font-weight: 600;
+  color: $ln-ink;
+}
+.ln-point {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: $ln-mute;
+}
+.ln-point::before {
+  content: "";
+  flex: none;
+  width: 28rpx;
+  height: 2rpx;
+  margin-right: 12rpx;
+  background: $ln-faint;
+}
+
+/* ---------- 信息栏：横线列表 ---------- */
+.ln-rows {
+  margin-top: 20rpx;
+  border-top: 2rpx solid $ln-line;
+}
+.ln-row {
+  display: flex;
+  align-items: center;
+  min-height: 88rpx;
+  margin: 0 $ln-pad;
+  border-bottom: 2rpx solid $ln-line;
+  font-size: 26rpx;
+}
+.ln-label {
+  flex: none;
+  width: 96rpx;
+  font-size: 24rpx;
+  color: $ln-faint;
+}
+.ln-value {
+  flex: 1;
+  min-width: 0;
+  color: $ln-ink;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ln-value.is-wrap {
+  padding: 16rpx 0;
+  white-space: normal;
+  line-height: 40rpx;
+}
+
+.ln-end {
+  width: 64rpx;
+  height: 2rpx;
+  margin: 40rpx auto 0;
+  background: $ln-line;
+}
